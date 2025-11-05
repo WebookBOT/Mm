@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موقع محمد المطيري</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  }
+
+  body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(145deg, #f5f5f7, #e9e9eb);
+    transition: background 0.6s ease;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    padding: 30px;
+    width: 90%;
+    max-width: 350px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    animation: fadeIn 0.8s ease;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #f0f0f3;
+    margin-top: 15px;
+    outline: none;
+    font-size: 16px;
+    text-align: center;
+  }
+
+  button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 14px;
+    background: #007aff;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #005ecb;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  a.whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #25D366;
+    padding: 10px 15px;
+    border-radius: 12px;
+    color: white;
+    text-decoration: none;
+    margin-top: 15px;
+  }
+
+  a.whatsapp img {
+    width: 20px;
+    height: 20px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<div id="page1" class="card">
+  <h2>أدخل اسمك هنا</h2>
+  <input type="text" id="username" placeholder="الاسم">
+  <button onclick="goToPage2()">التالي</button>
+</div>
+
+<div id="page2" class="card hidden">
+  <h2 id="welcome"></h2>
+  <p>الموقع قيد البرمجة 🚧</p>
+  <button onclick="goToPage3()">الصفحة التالية</button>
+</div>
+
+<div id="page3" class="card hidden">
+  <h2>محتوى الموقع</h2>
+  <p>هو موقع لحجز التذاكر 🎫<br>قيد الإنشاء<br><br>المطور: محمد المطيري</p>
+  <a class="whatsapp" href="https://wa.me/966596574456" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+    التواصل مع المطور
+  </a>
+  <button onclick="goToHome()">العودة للصفحة الرئيسية</button>
+</div>
+
+<script>
+  function goToPage2() {
+    const name = document.getElementById('username').value.trim();
+    if (!name) {
+      alert("الرجاء إدخال الاسم أولاً");
+      return;
+    }
+    document.getElementById('page1').classList.add('hidden');
+    document.getElementById('page2').classList.remove('hidden');
+    document.getElementById('welcome').textContent = `مرحبًا بك ${name}`;
+  }
+
+  function goToPage3() {
+    document.getElementById('page2').classList.add('hidden');
+    document.getElementById('page3').classList.remove('hidden');
+  }
+
+  function goToHome() {
+    document.getElementById('page3').classList.add('hidden');
+    document.getElementById('page1').classList.remove('hidden');
+    document.getElementById('username').value = "";
+  }
+</script>
+
+</body>
+</html>
